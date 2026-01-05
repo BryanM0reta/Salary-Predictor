@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Predictor App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2>💰 Predictor de Salarios</h2>
+                    <p class="mb-0">Modelo Completo (Datos Enteros)</p>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/">
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">Edad</label>
+                                <input type="number" step="1" min="18" class="form-control" name="age" 
+                                       required value="{{ inputs.get('Age', '') }}" placeholder="Ej: 30">
+                            </div>
+                            <div class="col">
+                                <label class="form-label">Años de Experiencia</label>
+                                <input type="number" step="1" min="0" class="form-control" name="experience" 
+                                       required value="{{ inputs.get('Years of Experience', '') }}" placeholder="Ej: 5">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Género</label>
+                            <select class="form-select" name="gender" required>
+                                <option value="" disabled selected>Selecciona...</option>
+                                <option value="Male" {% if inputs.get('Gender') == 'Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if inputs.get('Gender') == 'Female' %}selected{% endif %}>Female</option>
+                                <option value="Other" {% if inputs.get('Gender') == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nivel Educativo</label>
+                            <select class="form-select" name="education" required>
+                                <option value="" disabled selected>Selecciona...</option>
+                                <option value="High School" {% if inputs.get('Education Level') == 'High School' %}selected{% endif %}>High School</option>
+                                <option value="Bachelor's" {% if inputs.get('Education Level') == "Bachelor's" %}selected{% endif %}>Bachelor's Degree</option>
+                                <option value="Master's" {% if inputs.get('Education Level') == "Master's" %}selected{% endif %}>Master's Degree</option>
+                                <option value="PhD" {% if inputs.get('Education Level') == 'PhD' %}selected{% endif %}>PhD</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Título del Trabajo</label>
+                            <select class="form-select" name="job_title" required>
+                                <option value="" disabled selected>Selecciona un cargo...</option>
+                                {% for job in jobs %}
+                                    <option value="{{ job }}" 
+                                        {% if inputs.get('Job Title') == job %}selected{% endif %}>
+                                        {{ job }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Predecir Salario</button>
+                        </div>
+                    </form>
+
+                    {% if prediction %}
+                    <div class="alert alert-info mt-4 text-center">
+                        <h4>Salario Estimado:</h4>
+                        <h1 class="display-4 text-success">{{ prediction }}</h1>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
